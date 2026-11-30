@@ -308,7 +308,7 @@ SOFTWARE.
 (() => {
   const names = {idle:"Idle",searching:"Searching",drafting:"Drafting","awaiting-approval":"Awaiting approval",sending:"Sending",complete:"Complete",error:"Error"};
   const sequence=["searching","drafting","awaiting-approval","sending","complete"];
-  const steps=["Find a sponsor","Draft an introduction","Get Kay’s approval","Deliver the campaign"];
+  const steps=["Find a sponsor","Draft an introduction","Get campaign approval","Deliver the campaign"];
   const $=s=>document.querySelector(s);
   const hero=$("#hero-orb"), run=$("#run");
   let timer=0, stage=-1, current="searching";
@@ -338,7 +338,7 @@ SOFTWARE.
     handoff.hidden=stage<1;
     if (stage>=1) {
       $("#example-subject").textContent=stage===1?"Drafting for Northwind Flight Club":stage===4?"Campaign simulation complete":"A school visit with Northwind Flight Club";
-      $("#example-body").textContent=stage===1?"Preparing a first-contact email for this fictional prospect.":stage===4?"Kay approved the introduction. The demo delivery has finished.":"Would your pilots be open to showing a local school group around the hangar?";
+      $("#example-body").textContent=stage===1?"Preparing a first-contact email for this fictional prospect.":stage===4?"You approved the introduction. The demo delivery has finished.":"Would your pilots be open to showing a local school group around the hangar?";
     }
     run.disabled=[0,1,3].includes(stage);
     const buttonLabels=["Finding a sponsor…","Writing the email…","Approve campaign","Simulating delivery…","Run again"];

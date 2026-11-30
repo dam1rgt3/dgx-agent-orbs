@@ -2,7 +2,7 @@
 
 A browser component for showing what an agent is doing. When an agent needs a person to approve its work, the moving strands settle into an amber pause symbol. Approval can then advance the same figure into motion again.
 
-[Open the interactive demo](https://htmlpreview.github.io/?https://github.com/dam1rgt3/dgx-agent-orbs/blob/97340b95d10b33791fc87dcd93d28bbefca13e48/DGX%20Agent%20Orbs.html). Select any of the seven states or click **Run sponsor demo**. The example finds a fictional flying club, drafts an introduction, and waits for **Approve campaign**. Delivery is simulated. For offline use, [download the project ZIP](https://github.com/dam1rgt3/dgx-agent-orbs/archive/refs/heads/main.zip), extract it, and open **DGX Agent Orbs.html**.
+[Open the interactive demo](https://htmlpreview.github.io/?https://github.com/dam1rgt3/dgx-agent-orbs/blob/main/DGX%20Agent%20Orbs.html). Select any of the seven states or click **Run sponsor demo**. The example finds a fictional flying club, drafts an introduction, and waits for **Approve campaign**. Delivery is simulated. For offline use, [download the project ZIP](https://github.com/dam1rgt3/dgx-agent-orbs/archive/refs/heads/main.zip), extract it, and open **DGX Agent Orbs.html**.
 
 ## Add an orb
 
