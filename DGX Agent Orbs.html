@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Explore seven hand-built motion states for AI agents. Run a sponsor workflow and approve the handoff yourself.">
+  <title>DGX Agent Orbs · Motion studio</title>
+  <style>
+:root{font:16px/1.46 "Inter","Segoe UI",Arial,sans-serif;color:#232b29;background:#f4f3ef;--rule:#d3d5cd;--muted:#57635e;--mono:"IBM Plex Mono",Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}body,h1,h2,h3,p,ol,pre{margin:0}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #008b78;outline-offset:4px}a{color:inherit}button[disabled]{cursor:default}
+.content,.top-inner{width:min(1160px,calc(100% - 64px));margin:auto}.top{border-bottom:1px solid var(--rule)}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:63px}.brand,.doc-link{display:inline-flex;align-items:center;text-decoration:none}.brand{gap:13px;font-size:21px;letter-spacing:-.045em;font-weight:760}.brand-product{font-size:15px;font-weight:550;letter-spacing:-.02em}.slash{color:#929b94;font-weight:350}.brand-icon{display:inline-flex;align-items:center;gap:2px;transform:skew(-17deg)}.brand-icon b{background:#183c35;height:19px;width:4px;border-radius:1px}.brand-icon b:nth-child(2){height:26px}.doc-link{font-size:13px;gap:8px;font-weight:600}.doc-link:hover{text-decoration:underline}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;padding:34px 0 25px;gap:20px}.intro h1{font-size:clamp(47px,5vw,70px);line-height:1.03;font-weight:590;letter-spacing:-.075em}.intro h1 span{color:#167f67}.intro p{margin-top:10px;color:var(--muted);font-size:16px}.release,.code-label,.stage-name,.panel-kicker,.stage-foot code,.state-option small,footer{font-family:var(--mono)}.release{font-size:11px;color:#56645e;white-space:nowrap}.release span{padding:0 4px;color:#a4aba3}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:stretch}.stage,.run-panel{border-radius:14px;overflow:hidden}.stage{background:#0b181b;color:#edfaf2;position:relative;isolation:isolate;min-height:386px;display:flex;flex-direction:column;background-image:radial-gradient(ellipse at 50% 50%,#18352f69,transparent 65%),linear-gradient(#92cfc109 1px,transparent 1px),linear-gradient(90deg,#92cfc109 1px,transparent 1px);background-size:auto,27px 27px,27px 27px}
+.stage-head,.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}.stage-head{padding:18px 23px}.stage-name,.panel-kicker,.code-label{font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.1em}.stage-name,.panel-kicker{display:flex;align-items:center;gap:8px}.stage-name i,.demo-dot{width:7px;height:7px;border-radius:50%;background:#74dfbd}.stage-head button{background:#15262a;border:1px solid #3b514f;color:#d8e7e4;border-radius:5px;padding:5px 9px;font-size:11px}
+.orb-field{flex:1;min-height:244px;display:grid;place-items:center;position:relative}.orb-field>dgx-orb{position:absolute;width:min(86%,294px);height:294px;z-index:1}.axis-x,.axis-y,.guide-circle{position:absolute;pointer-events:none}.axis-x{left:16%;right:16%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#afdfc726,transparent)}.axis-y{top:0;bottom:0;left:50%;width:1px;background:linear-gradient(0deg,transparent,#afdfc726,transparent)}.guide-circle{border:1px dashed #a0d0b324;width:247px;height:247px;border-radius:50%}.stage-foot{padding:8px 23px 18px;align-items:flex-end}.code-label{font-size:9px;color:#9eb5aa}.stage-foot h2{font-size:24px;font-weight:540;letter-spacing:-.045em;line-height:1.12}.stage-foot code{font-size:11px;color:#b8c9c3;padding:4px 8px;border:1px solid #374a47;border-radius:5px}
+.run-panel{display:flex;flex-direction:column;background:#fffefa;border:1px solid var(--rule);padding:23px 24px}.panel-kicker{color:#47645b}.demo-dot{background:#33816b}.run-panel h2,.section-title h2,#embed h2{font-size:26px;letter-spacing:-.052em;line-height:1.15;font-weight:640}.run-panel h2{margin:9px 0 8px}.muted,#embed p,.section-title p{font-size:14px;color:var(--muted)}#steps{padding:0;list-style:none;margin:13px 0 14px;display:grid;gap:0}#steps li{display:flex;align-items:center;gap:9px;position:relative;padding:3px 0;color:#626e67;font-size:13px}#steps i{width:14px;height:14px;border:1px solid #b6c3bb;border-radius:50%;font:10px/12px Arial;text-align:center;font-style:normal}#steps li.current{font-weight:700;color:#22483b}#steps li.current i{background:#438b73;border:4px solid #d1e5d8}#steps li.done i{background:#e0ede3;border-color:#b9d3c3;color:#37644d}
+.primary{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:#203e32;color:#fff;border:0;border-radius:6px;font-weight:650;font-size:14px}.primary:hover{background:#2e5748}.primary:disabled{opacity:.65}.run-status{font-size:11px;color:#5c6962;margin-top:8px}.handoff{background:#f1f3e9;border-left:3px solid #8ea377;padding:8px 10px;margin:0 0 12px;font-size:12px}.handoff p{margin-top:3px;color:#4d5a53}
+.palette{margin-top:26px}.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.section-title h2,#embed h2{font-size:22px}.section-title p{font-size:12px}#state-options{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.state-option{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px;min-height:56px;padding:7px 8px;color:#e4eee8;border:1px solid #31433d;border-radius:7px;background:#23322e;text-align:left;font-size:12px;font-weight:550}.state-option:hover{background:#32443c}.state-option[aria-pressed=true]{box-shadow:inset 0 -3px #91e2b8;background:#30483d}.state-option dgx-orb{width:30px;height:30px}.state-option span{line-height:1.16;overflow-wrap:anywhere}
+#embed{display:grid;grid-template-columns:1fr minmax(365px,1.3fr);gap:12px 24px;align-items:center;border-top:1px solid var(--rule);padding:23px 0 15px;margin-top:25px}#embed p{margin-top:4px;font-size:13px}.snippet{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e8ece5;border:1px solid var(--rule);border-radius:6px;padding:10px 12px}.snippet pre{font:11px/1.55 var(--mono);overflow:auto}.snippet button{background:#fffefa;color:#273a30;border:1px solid #c5cdc1;border-radius:4px;font-weight:600;font-size:11px;padding:5px 8px;white-space:nowrap}#copy-status{grid-column:1/-1;color:var(--muted);font-size:12px}footer{border-top:1px solid var(--rule);color:#68756e;font-size:10px}footer .top-inner{min-height:42px}
+@media(max-width:960px){.studio-grid{grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr)}.state-option{display:flex;flex-direction:column;text-align:center;justify-content:flex-start}.release{display:none}}
+@media(max-width:730px){.content,.top-inner{width:calc(100% - 32px)}.studio-grid{grid-template-columns:1fr}.intro{padding:24px 0 20px}.intro p{font-size:14px}.stage{min-height:340px}.orb-field{min-height:215px}.orb-field>dgx-orb{width:238px;height:238px}.guide-circle{width:202px;height:202px}.run-panel{padding:19px}.section-title{display:block}.section-title p{margin-top:3px}#state-options{grid-template-columns:repeat(4,minmax(0,1fr))}#embed{grid-template-columns:1fr}.brand{gap:7px}.doc-link{font-size:12px}.snippet{min-width:0}}
+@media(max-width:370px){.brand-product,.brand .slash{display:none}.state-option{font-size:11px}.snippet{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><a class="brand" href="#" aria-label="DGX Agent Orbs home"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>DGX<span class="slash">/</span><span class="brand-product">Agent Orbs</span></a><a class="doc-link" href="#embed">Embed component <span aria-hidden="true">↗</span></a></div></header>
+  <main class="content">
+    <section class="intro"><div><h1>Agent Orbs<span>.</span></h1><p>A visual language for the work between a request and a reply.</p></div><div class="release">Canvas 2D<span> / </span>v1.0</div></section>
+    <div class="studio-grid">
+      <section class="stage" aria-label="State preview">
+        <div class="stage-head"><span class="stage-name"><i></i> Motion preview</span><button type="button" id="freeze" aria-pressed="false">Pause motion</button></div>
+        <div class="orb-field"><div class="axis-x"></div><div class="axis-y"></div><div class="guide-circle"></div><dgx-orb id="hero-orb" state="searching" aria-hidden="true"></dgx-orb></div>
+        <div class="stage-foot"><div><span class="code-label">Current state</span><h2 id="state-title">Searching</h2></div><code id="state-code">searching</code></div>
+      </section>
+      <section class="run-panel" id="workflow">
+        <div class="panel-kicker"><span class="demo-dot"></span> Interactive example</div>
+        <h2>Sponsor outreach</h2><p class="muted">Find a sponsor, prepare an email, then wait for the campaign owner to approve it.</p>
+        <ol id="steps" aria-label="Campaign stages"></ol>
+        <div class="handoff" id="handoff" hidden><strong id="example-subject"></strong><p id="example-body"></p></div>
+        <button class="primary" type="button" id="run">Run sponsor demo <span aria-hidden="true">→</span></button>
+        <p class="run-status" id="run-status" role="status">Simulated outreach. No email is sent.</p>
+      </section>
+    </div>
+    <section class="palette" aria-labelledby="palette-title"><div class="section-title"><h2 id="palette-title">State library</h2><p>Select a state to preview its motion.</p></div><div id="state-options" role="group" aria-label="Preview a state"></div></section>
+    <section id="embed" aria-labelledby="embed-title"><div><h2 id="embed-title">Use this orb</h2><p>Load the component once. Change its <code>state</code> as your agent works.</p></div><div class="snippet"><pre id="embed-code"></pre><button type="button" id="copy">Copy code</button></div><span id="copy-status" role="status"></span></section>
+  </main>
+  <footer><div class="top-inner"><span>DGX Enterprise AI</span><span>Agent Orbs · MIT</span></div></footer>
+<!--
+MIT License
+
+Copyright (c) 2026 DGX Enterprise AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script>
+/* DGX Agent Orbs · original Canvas 2D artwork · MIT license */
+(() => {
+  "use strict";
+  if (customElements.get("dgx-orb")) return;
+
+  const states = {
+    idle:              { label:"Idle", color:[155,188,215], moving:true },
+    searching:         { label:"Searching", color:[94,238,207], moving:true },
+    drafting:          { label:"Drafting", color:[170,158,255], moving:true },
+    "awaiting-approval":{ label:"Awaiting approval", color:[255,197,108] },
+    sending:           { label:"Sending", color:[112,202,255], moving:true },
+    complete:          { label:"Complete", color:[135,233,169] },
+    error:             { label:"Error", color:[255,139,124] }
+  };
+  const strands = 22, samples = 42, count = strands * samples;
+  const tau = Math.PI * 2, duration = 560;
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const active = new Set();
+  let frame = 0, last = 0;
+  const mix = (a,b,t) => a + (b-a)*t;
+
+  function wake() {
+    if (!document.hidden && !frame && active.size) frame = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    frame = 0;
+    if (document.hidden) return;
+    if (now-last >= 1000/32) {
+      last = now;
+      for (const orb of active) {
+        if (!orb.drawFrame(now)) active.delete(orb);
+      }
+    }
+    wake();
+  }
+  function recheck() {
+    for (const orb of connected) orb.refresh();
+  }
+  const connected = new Set();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { cancelAnimationFrame(frame); frame=0; }
+    recheck();
+  });
+  motionPreference.addEventListener("change", recheck);
+
+  // Every mark keeps its strand and sample index as the figure changes shape.
+  function position(state, band, step, time, out, offset) {
+    const u = step/(samples-1), v = band/(strands-1), angle = u*tau;
+    let x,y,z;
+    if (state==="idle" || state==="searching") {
+      const lat = (v-.5)*2.94;
+      let phi = angle + time*(state==="idle"?.12:.35) + .42*Math.sin(lat*2);
+      let r = Math.cos(lat);
+      if (state==="searching") {
+        const sweep = Math.pow((1+Math.cos(angle+v*2.4-time*.92))/2,8);
+        r *= 1+.16*sweep;
+        phi += .42*Math.sin(lat*2.3+time*.35);
+      }
+      x = r*Math.cos(phi); y=Math.sin(lat); z=r*Math.sin(phi);
+      const ry=y*.91-z*.415;
+      z=y*.415+z*.91; y=ry;
+      const rx=x*.94-y*.342;
+      y=x*.342+y*.94; x=rx;
+      if (state==="searching" && band>=strands-4) {
+        const tilt=time*.42+.38;
+        const radius=1.085+(band-strands+4)*.021;
+        const a=angle*.91 + time*.52;
+        const axis=radius*Math.cos(a), cross=radius*.32*Math.sin(a);
+        x=axis*Math.cos(tilt)-cross*Math.sin(tilt);
+        y=axis*Math.sin(tilt)+cross*Math.cos(tilt);
+        z=.70*Math.sin(a);
+      }
+    } else if (state==="drafting") {
+      const theta=angle*1.72+v*2.4+time*.48;
+      const r=.57+.27*Math.sin(angle-v*.9);
+      x=1.04*(u*2-1)+.12*Math.sin(theta);
+      y=r*Math.sin(theta)+(v-.5)*.32;
+      z=r*Math.cos(theta);
+      const rx=x*.95-y*.31;
+      y=x*.31+y*.95; x=rx;
+    } else if (state==="sending") {
+      const wave = angle + time*1.75;
+      x=(u*2-1)*1.10;
+      const width=(1-u)*.65+.065;
+      y=(2*v-1)*width+.23*Math.sin(wave+v*1.8)*(1-u);
+      z=width*Math.sin(tau*v+wave*.55);
+      y-=x*.32;
+    } else if (band<7) {
+      const ring= .88 + band*.019;
+      const gap = state==="error"?.13:.015;
+      const a = gap + u*(tau - 2*gap);
+      x=ring*Math.cos(a); y=ring*Math.sin(a); z=.14*Math.sin(2*a);
+    } else {
+      const lane=(band-7)/(strands-8)-.5;
+      const width=lane*.13;
+      if (state==="awaiting-approval") {
+        x=(band%2===0?-.23:.23)+width;
+        y=(u*2-1)*.46;
+      } else if (state==="complete") {
+        const elbow=.38;
+        x=u<elbow?mix(-.47,-.12,u/elbow):mix(-.12,.52,(u-elbow)/(1-elbow));
+        y=(u<elbow?mix(.00,.34,u/elbow):mix(.34,-.40,(u-elbow)/(1-elbow)))+width;
+      } else {
+        x=(u*2-1)*.40;
+        y=(band%2===0?x:-x)+width;
+      }
+      z=.40;
+    }
+    out[offset]=x; out[offset+1]=y; out[offset+2]=z;
+  }
+
+  class DgxOrb extends HTMLElement {
+    static get observedAttributes() { return ["state","paused"]; }
+    constructor() {
+      super();
+      const root=this.attachShadow({mode:"open"});
+      root.innerHTML='<style>:host{display:inline-block;width:3rem;height:3rem;vertical-align:middle}canvas{display:block;width:100%;height:100%}</style><canvas aria-hidden="true"></canvas>';
+      this.canvas=root.querySelector("canvas");
+      this.context=this.canvas.getContext("2d");
+      this.points=new Float32Array(count*3);
+      this.origin=new Float32Array(count*3);
+      this.ink=states.idle.color.slice();
+      this.originInk=this.ink.slice();
+      this.mode="idle"; this.phase=0; this.transition=0; this.lastPaint=0;
+      this.ready=false; this.inView=false;
+      this.defaultLabel=null;
+    }
+    get state() { return Object.hasOwn(states,this.getAttribute("state"))?this.getAttribute("state"):"idle"; }
+    set state(value) { this.setAttribute("state",value); }
+    get paused() { return this.hasAttribute("paused"); }
+    set paused(value) { this.toggleAttribute("paused",Boolean(value)); }
+    connectedCallback() {
+      connected.add(this);
+      if (!this.hasAttribute("role")) this.setAttribute("role","img");
+      this.resizeObserver=new ResizeObserver(()=>this.refresh());
+      this.resizeObserver.observe(this);
+      this.visibilityObserver=new IntersectionObserver(([entry])=>{
+        this.inView=entry.isIntersecting;
+        this.refresh();
+      });
+      this.visibilityObserver.observe(this);
+      this.refresh();
+    }
+    disconnectedCallback() {
+      connected.delete(this); active.delete(this);
+      this.resizeObserver?.disconnect(); this.visibilityObserver?.disconnect();
+      this.inView=false; this.lastPaint=0;
+    }
+    attributeChangedCallback(name) {
+      if (name==="state") {
+        if (this.state!==this.mode) {
+          this.origin.set(this.points); this.originInk=this.ink.slice();
+          this.mode=this.state; this.transition=this.ready?duration:0;
+        }
+      }
+      if (this.isConnected) this.refresh();
+    }
+    refresh() {
+      const currentLabel=this.getAttribute("aria-label");
+      if (currentLabel===null || currentLabel===this.defaultLabel) {
+        this.defaultLabel=states[this.mode].label;
+        if (currentLabel!==this.defaultLabel) this.setAttribute("aria-label",this.defaultLabel);
+      }
+      if (!this.context || !this.inView || document.hidden) {
+        active.delete(this); this.lastPaint=0; return;
+      }
+      const bounds=this.canvas.getBoundingClientRect();
+      const dpr=Math.min(devicePixelRatio||1,2);
+      const w=Math.round(bounds.width*dpr), h=Math.round(bounds.height*dpr);
+      if (!w || !h) { active.delete(this); return; }
+      if (this.canvas.width!==w || this.canvas.height!==h) {
+        this.canvas.width=w; this.canvas.height=h;
+      }
+      this.lastPaint=0;
+      if (this.drawFrame(performance.now())) { active.add(this); wake(); }
+      else active.delete(this);
+    }
+    drawFrame(now) {
+      const config=states[this.mode];
+      const still=this.paused || motionPreference.matches;
+      const dt=this.lastPaint?Math.min(now-this.lastPaint,80):0;
+      this.lastPaint=now;
+      if (still) this.transition=0;
+      else { this.phase+=dt/1000; this.transition=Math.max(0,this.transition-dt); }
+      const t=1-this.transition/duration, ease=t*t*(3-2*t);
+      for (let band=0; band<strands; band++) {
+        for (let step=0; step<samples; step++) {
+          const i=(band*samples+step)*3;
+          position(this.mode,band,step,this.phase,this.points,i);
+          if (this.transition) for (let j=i;j<i+3;j++) this.points[j]=mix(this.origin[j],this.points[j],ease);
+        }
+      }
+      this.ink=config.color.map((channel,i)=>mix(this.originInk[i],channel,ease));
+      this.paint();
+      this.ready=true;
+      return !still && (config.moving || this.transition>0);
+    }
+    paint() {
+      const ctx=this.context, w=this.canvas.width, h=this.canvas.height;
+      const scale=Math.min(w,h)*.395;
+      ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,w,h);
+      ctx.setTransform(scale,0,0,scale,w/2,h/2);
+      const color=this.ink.map(Math.round).join(",");
+      const halo=ctx.createRadialGradient(0,0,0,0,0,1.19);
+      halo.addColorStop(0,"rgba("+color+",.09)"); halo.addColorStop(.74,"rgba("+color+",.045)");
+      halo.addColorStop(1,"rgba("+color+",0)");
+      ctx.fillStyle=halo; ctx.fillRect(-1.2,-1.2,2.4,2.4);
+      ctx.strokeStyle="rgba("+color+",.25)"; ctx.fillStyle="rgb("+color+")";
+      const dot=Math.max(.0075,.57/scale);
+      for(let band=0;band<strands;band++) {
+        ctx.globalAlpha=.68; ctx.lineWidth=Math.max(.0035,.30/scale); ctx.beginPath();
+        for(let step=0;step<samples;step++) {
+          const i=(band*samples+step)*3, z=this.points[i+2], depth=1+z*.11;
+          const x=this.points[i]*depth, y=this.points[i+1]*depth;
+          if(step) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+        }
+        ctx.stroke();
+        for(let step=band%2;step<samples;step+=2) {
+          const i=(band*samples+step)*3, z=this.points[i+2], depth=1+z*.11;
+          ctx.globalAlpha=Math.max(.16,Math.min(.95,.50+z*.43));
+          ctx.beginPath(); ctx.arc(this.points[i]*depth,this.points[i+1]*depth,dot*(1.35+z*.48),0,tau); ctx.fill();
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+  }
+  customElements.define("dgx-orb",DgxOrb);
+})();
+
+</script>
+<script>
+"use strict";
+
+(() => {
+  const names = {idle:"Idle",searching:"Searching",drafting:"Drafting","awaiting-approval":"Awaiting approval",sending:"Sending",complete:"Complete",error:"Error"};
+  const sequence=["searching","drafting","awaiting-approval","sending","complete"];
+  const steps=["Find a sponsor","Draft an introduction","Get Kay’s approval","Deliver the campaign"];
+  const $=s=>document.querySelector(s);
+  const hero=$("#hero-orb"), run=$("#run");
+  let timer=0, stage=-1, current="searching";
+  const options=$("#state-options");
+  for (const [value,label] of Object.entries(names)) {
+    const button=document.createElement("button");
+    button.className="state-option"; button.type="button"; button.dataset.state=value;
+    button.innerHTML='<dgx-orb state="'+value+'" paused aria-hidden="true"></dgx-orb><span>'+label+'</span>';
+    options.append(button);
+  }
+  function display(value) {
+    current=value; hero.state=value;
+    $("#state-title").textContent=names[value]; $("#state-code").textContent=value;
+    for (const button of options.children) button.setAttribute("aria-pressed",String(button.dataset.state===value));
+    $("#embed-code").textContent='<script src="./dgx-orb.js" defer><\/script>\n<dgx-orb state="'+value+'"></dgx-orb>';
+    $("#copy-status").textContent="";
+  }
+  function renderWorkflow() {
+    $("#steps").replaceChildren(...steps.map((text,i)=>{
+      const li=document.createElement("li"), marker=document.createElement("i");
+      marker.setAttribute("aria-hidden","true");
+      if (i<stage) {li.className="done"; marker.textContent="✓";}
+      if (i===stage) {li.className="current"; li.setAttribute("aria-current","step");}
+      li.append(marker,document.createTextNode(text)); return li;
+    }));
+    const handoff=$("#handoff");
+    handoff.hidden=stage<1;
+    if (stage>=1) {
+      $("#example-subject").textContent=stage===1?"Drafting for Northwind Flight Club":stage===4?"Campaign simulation complete":"A school visit with Northwind Flight Club";
+      $("#example-body").textContent=stage===1?"Preparing a first-contact email for this fictional prospect.":stage===4?"Kay approved the introduction. The demo delivery has finished.":"Would your pilots be open to showing a local school group around the hangar?";
+    }
+    run.disabled=[0,1,3].includes(stage);
+    const buttonLabels=["Finding a sponsor…","Writing the email…","Approve campaign","Simulating delivery…","Run again"];
+    run.textContent=stage<0?"Run sponsor demo":buttonLabels[stage];
+    const arrow=document.createElement("span"); arrow.setAttribute("aria-hidden","true"); arrow.textContent=stage===2?"✓":"→"; run.append(arrow);
+    const feedback=["Searching the sample sponsor list.","A sample prospect matched. Preparing the introduction.","Waiting for your approval. The demo will stay here.","Approved. Simulating the handoff.","Finished. No email was sent."];
+    $("#run-status").textContent=stage<0?"Simulated outreach. No email is sent.":feedback[stage];
+  }
+  function enter(index) {
+    clearTimeout(timer); stage=index; display(sequence[index]); renderWorkflow();
+    if (index===0 || index===1 || index===3) timer=setTimeout(()=>enter(index+1),index===0?1900:1500);
+  }
+  run.addEventListener("click",()=>{
+    if (stage===2) enter(3);
+    else if (stage<0 || stage===4) enter(0);
+  });
+  options.addEventListener("click",event=>{
+    const choice=event.target.closest("[data-state]");
+    if (!choice) return;
+    clearTimeout(timer); stage=-1; display(choice.dataset.state); renderWorkflow();
+  });
+  $("#freeze").addEventListener("click",event=>{
+    hero.paused=!hero.paused;
+    event.currentTarget.setAttribute("aria-pressed",String(hero.paused));
+    event.currentTarget.textContent=hero.paused?"Resume motion":"Pause motion";
+  });
+  $("#copy").addEventListener("click",async()=>{
+    try {
+      await navigator.clipboard.writeText($("#embed-code").textContent);
+      $("#copy-status").textContent="Embed code copied.";
+    } catch {
+      const range=document.createRange(); range.selectNodeContents($("#embed-code"));
+      const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      $("#copy-status").textContent="Code selected. Use your browser’s Copy command.";
+    }
+  });
+  display(current); renderWorkflow();
+})();
+
+</script>
+</body>
+</html>

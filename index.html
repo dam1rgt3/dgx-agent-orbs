@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Explore seven hand-built motion states for AI agents. Run a sponsor workflow and approve the handoff yourself.">
+  <title>DGX Agent Orbs · Motion studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="dgx-orb.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><a class="brand" href="#" aria-label="DGX Agent Orbs home"><span class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></span>DGX<span class="slash">/</span><span class="brand-product">Agent Orbs</span></a><a class="doc-link" href="#embed">Embed component <span aria-hidden="true">↗</span></a></div></header>
+  <main class="content">
+    <section class="intro"><div><h1>Agent Orbs<span>.</span></h1><p>A visual language for the work between a request and a reply.</p></div><div class="release">Canvas 2D<span> / </span>v1.0</div></section>
+    <div class="studio-grid">
+      <section class="stage" aria-label="State preview">
+        <div class="stage-head"><span class="stage-name"><i></i> Motion preview</span><button type="button" id="freeze" aria-pressed="false">Pause motion</button></div>
+        <div class="orb-field"><div class="axis-x"></div><div class="axis-y"></div><div class="guide-circle"></div><dgx-orb id="hero-orb" state="searching" aria-hidden="true"></dgx-orb></div>
+        <div class="stage-foot"><div><span class="code-label">Current state</span><h2 id="state-title">Searching</h2></div><code id="state-code">searching</code></div>
+      </section>
+      <section class="run-panel" id="workflow">
+        <div class="panel-kicker"><span class="demo-dot"></span> Interactive example</div>
+        <h2>Sponsor outreach</h2><p class="muted">Find a sponsor, prepare an email, then wait for the campaign owner to approve it.</p>
+        <ol id="steps" aria-label="Campaign stages"></ol>
+        <div class="handoff" id="handoff" hidden><strong id="example-subject"></strong><p id="example-body"></p></div>
+        <button class="primary" type="button" id="run">Run sponsor demo <span aria-hidden="true">→</span></button>
+        <p class="run-status" id="run-status" role="status">Simulated outreach. No email is sent.</p>
+      </section>
+    </div>
+    <section class="palette" aria-labelledby="palette-title"><div class="section-title"><h2 id="palette-title">State library</h2><p>Select a state to preview its motion.</p></div><div id="state-options" role="group" aria-label="Preview a state"></div></section>
+    <section id="embed" aria-labelledby="embed-title"><div><h2 id="embed-title">Use this orb</h2><p>Load the component once. Change its <code>state</code> as your agent works.</p></div><div class="snippet"><pre id="embed-code"></pre><button type="button" id="copy">Copy code</button></div><span id="copy-status" role="status"></span></section>
+  </main>
+  <footer><div class="top-inner"><span>DGX Enterprise AI</span><span>Agent Orbs · MIT</span></div></footer>
+</body>
+</html>
